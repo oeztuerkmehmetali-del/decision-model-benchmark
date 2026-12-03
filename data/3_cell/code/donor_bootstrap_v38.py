@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Donor-clustered bootstrap for the corrected-pool HEART v3.6 evaluation.
 
-Independent re-implementation of the eval_v31 scorer (STATUS s29/s36c); no import
+Independent re-implementation of the eval_v31 scorer; no import
 of eval_v31. Per-cell correctness vectors are reproduced from
   input/processed/heart_fullcells_lit_fixed.npz, input/pool/heart_pool_fixed.json,
   jev/runs/heart_catalog_v36_{jevonly,cooc}_r{1,2,3}.json   (paths relative to the case folder)
@@ -90,9 +90,9 @@ def main():
     ap.add_argument("--tol", type=float, default=1e-4)
     ap.add_argument("--out", default="")
     ap.add_argument("--comparator", default="M1n", choices=("M1n", "M2"),
-                    help="M1n = post-hoc size-normalised (s29); M2 = z-score, strongest pre-specified scorer on heart")
+                    help="M1n = post-hoc size-normalised; M2 = z-score, strongest pre-specified scorer on heart")
     ap.add_argument("--catdir", default="jev/runs", help="catalog dir (d3-ultra: d3u/runs)")
-    ap.add_argument("--ref", default="", help="published eval json for the fidelity gate (default results/jev/<t>_eval_v36.json)")
+    ap.add_argument("--ref", default="", help="published eval json for the fidelity gate (default compare/jev_vs_baseline/<t>_eval_v36.json)")
     a = ap.parse_args()
     t, cmp = a.tissue, a.comparator
 

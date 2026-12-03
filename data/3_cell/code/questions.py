@@ -1,10 +1,10 @@
-"""X7 state + question construction (PROPOSAL.md §5.3-§5.4, execution step G).
+"""Case 3 state + question construction.
 
 Turns a cluster's Wilcoxon marker table into the Jev request pair:
 
     state     = banded marker-gene profile + cluster identity + tissue context
-    questions = one `choice` over the tissue's CL branch (<=255 options, §5.4)
-                + one `noul` gate, batched into ONE request per cluster (§5.1)
+    questions = one `choice` over the tissue's CL branch (<=255 options)
+                + one `noul` gate, batched into ONE request per cluster
 
 Jaggedness rules honoured here: marker log2FC / pct-expressed / cluster size are
 pre-bucketed into *named bands* (no raw floats in the state), and the author

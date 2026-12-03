@@ -1,9 +1,9 @@
-"""Fig 4, Results 'Cell types' (x7): Jev 1.13 and d3-ultra vs CellMarker 2.0 scorers on pancreas and heart.
+"""Fig 4, Results 'Cell types': Jev 1.13 and d3-ultra vs CellMarker 2.0 scorers on pancreas and heart.
 In:  data/3_cell/{compare/jev_vs_baseline/{pancreas,heart}_eval_v36.json, compare/jev_vs_baseline/heart_donor_bootstrap{,_M2}.json,
      compare/d3u_vs_baseline/{pancreas,heart}_eval_v36.json, compare/d3u_vs_baseline/heart_donor_bootstrap_M2.json,
      input/processed/pancreas_fullcells_lit_fixed.npz} (rebuild chain: data/3_cell/README.md)
 Out: figs/fig4_cell.{pdf,png}; numbers.json["cell"]
-Stored results only (no model calls). Run from merge_jev/paper/: python3 fig4_cell.py"""
+Stored results only (no model calls). Run from repo root: python3 scripts/fig4_cell.py"""
 import json
 import numpy as np
 from matplotlib.gridspec import GridSpec
@@ -28,7 +28,7 @@ SC = [("M1_cellmarker_uniform", "CellMarker 2.0 list (M1)", REF, None, 1),
       ("M1n_size_normalized_posthoc", "CellMarker 2.0 size-normalised, post hoc (M1n)", POSTHOC, "///", 1),
       ("jev_v36_jevonly", "Jev 1.13 alone (M3)", JEV, None, 1),
       ("jev_v36_cooc", "Jev 1.13 + literature co-mention (M4)", EXTRA, None, 1)]
-# d3-ultra arms (post hoc second model, x7 Section 3.9): its three builds are identical, so build 1 stands for all
+# d3-ultra arms (post hoc second model): its three builds are identical, so build 1 stands for all
 D3 = {t: load(f"compare/d3u_vs_baseline/{t}_eval_v36.json")["methods"] for t in TISS}
 D3U = [("jevonly", "d3-ultra alone", OTHER, None, 1), ("cooc", "d3-ultra + literature", OTHER, "...", .5)]
 for t in TISS:
@@ -58,7 +58,7 @@ assert round(ACC["heart"]["M1_cellmarker_uniform"], 4) == 0.0037  # "uniform dat
 assert round(MAJ["heart"], 3) == 0.232  # "most common type (0.232)"
 assert round(100 * ACC["heart"]["M2_zscore_cellmarker"], 1) == 19.8
 
-# heart comparator = M2 (z-score): predates the results but outside x7's written rule (rule comparator M1n, post hoc)
+# heart comparator = M2 (z-score): predates the results (size-normalised comparator M1n is post hoc)
 
 donor = load("compare/jev_vs_baseline/heart_donor_bootstrap_M2.json")["results"]
 donor_d3f = load("compare/d3u_vs_baseline/heart_donor_bootstrap_M2.json"); donor_d3 = donor_d3f["results"]
@@ -68,7 +68,7 @@ assert [round(100 * x, 1) for x in donor["_v36_jevonly_r1"]["micro_diff_ci95"]] 
 assert [round(100 * x, 1) for x in donor_d3["_v36_jevonly_r1"]["micro_diff_ci95"]] == [7.5, 35.9]
 
 
-def wald(t, tag, vk, src=M):  # cell-level paired Wald 95% CI in pp from McNemar b/c counts (as in x7 make_figs.fig_paired)
+def wald(t, tag, vk, src=M):  # cell-level paired Wald 95% CI in pp from McNemar b/c counts
     v = src[t][tag][vk]; n = NTEST[t]
     b = next(v[k] for k in v if k.startswith("b_")); c = next(v[k] for k in v if k.startswith("c_"))
     se = np.sqrt(max(b + c - (c - b) ** 2 / n, 0)) / n

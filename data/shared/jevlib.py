@@ -1,11 +1,11 @@
-"""Shared Jev pilot harness: pinned client + sha256 JSONL cache + evaluation metrics.
+"""Shared decision-model client: pinned client + sha256 JSONL cache + evaluation metrics.
 
-Contract (all pilots):
-  resp = ask(state, questions, cache="pX/cache.jsonl")        # one request, cached
+Contract:
+  resp = ask(state, questions, cache=".../cache.jsonl")        # one request, cached
   resps = ask_many([(state, questions), ...], cache=...)       # order-preserving fan-out
   USAGE -> {"requests", "cache_hits", "input_tokens"};  cost_usd()
-Model pinned to jev-1.13.0. Numbers must be pre-bucketed by the caller (Jev jaggedness #2).
-Stdlib only. Self-check: `python3 jevlib.py` (offline metrics) / `python3 jevlib.py --live`.
+Model defaults to jev-1.13.0. Stdlib only.
+Self-check: `python3 jevlib.py` (offline metrics) / `python3 jevlib.py --live`.
 """
 import hashlib, json, math, os, random, sys, threading, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -14,9 +14,8 @@ MODEL = os.environ.get("X3_MODEL", "jev-1.13.0")
 URL = os.environ.get("TYPESAFE_BASE_URL", "https://api.typesafe.ai/v1/systemone")
 if not URL.rstrip("/").endswith("/systemone"):
     URL = URL.rstrip("/") + "/v1/systemone"
-# Key env var name: TYPESAFE_API_KEY (api.typesafe.ai) or OPENCODE_API_KEY for the
-# opencode-zen System One wire (https://opencode.ai/zen/v1/systemone, model
-# jev-1.13-free). Explicit UA: zen's Cloudflare blocks Python-urllib (error 1010).
+# Key env var name: TYPESAFE_API_KEY (api.typesafe.ai) or VLLM_SR_API_KEY (decision.vllm-sr.ai).
+# Explicit UA avoids Cloudflare blocks on default Python-urllib.
 KEY_ENV = os.environ.get("JEV_KEY_ENV", "TYPESAFE_API_KEY")
 UA = "curl/8.5.0"
 PRICE_PER_MTOK = float(os.environ.get("X3_PRICE_PER_MTOK", "0.042"))
@@ -125,7 +124,7 @@ def wilson_ci(k, n, z=1.96):
     return (c - h, c + h)
 
 
-def ece_top(conf, correct, bins=15):  # PROPOSAL H3: 15-bin reliability
+def ece_top(conf, correct, bins=15):
     """Top-label ECE: conf = probability of the predicted option, correct = bool."""
     n = len(conf)
     tot = 0.0
@@ -252,7 +251,7 @@ def bootstrap_ci(fn, *cols, n=1000, seed=0, alpha=0.05):
 
 
 def hier_boot_ci(fn, by_review, n=1000, seed=0, alpha=0.05):
-    """Hierarchical bootstrap CI: resample reviews, then records within reviews (0g).
+    """Hierarchical bootstrap CI: resample reviews, then records within reviews.
     by_review: {review: [(pred, label), ...]}; fn takes flat (preds, labels)."""
     rng = random.Random(seed)
     revs = list(by_review.keys())
@@ -271,7 +270,7 @@ def hier_boot_ci(fn, by_review, n=1000, seed=0, alpha=0.05):
 
 
 def dev_gap(pairs):
-    """Crispness gap: mean(include p | y=1) - mean(include p | y=0) on dev pairs (0g)."""
+    """Crispness gap: mean(include p | y=1) - mean(include p | y=0) on dev pairs."""
     pos = [p for p, l in pairs if l == 1]
     neg = [p for p, l in pairs if l == 0]
     if not pos or not neg:
@@ -295,7 +294,7 @@ def _selfcheck():
     assert auto_frac_at_loss([0.9, 0.8, 0.2], [True, True, True], [1, 1, 0]) == 1.0
     assert abs(auto_frac_at_loss([0.9, 0.8, 0.2], [True, False, True], [1, 1, 0]) - 1 / 3) < 1e-9
     assert paired_bootstrap_p(lambda x: sum(x) / len(x), [1] * 20, [0] * 20, n=500) < 0.05
-    # T1-T4 additions: McNemar exact known value; corrupt-tail skip
+    # McNemar exact known value; corrupt-tail skip
     assert abs(mcnemar_exact(10, 2) - 0.03857421875) < 1e-12
     assert mcnemar_exact(0, 0) == 1.0
     assert abs(mcnemar_exact(5, 5) - 1.0) < 1e-12

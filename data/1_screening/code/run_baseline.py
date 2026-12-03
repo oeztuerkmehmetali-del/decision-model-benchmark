@@ -1,15 +1,15 @@
-"""Run ASReview simulate (elas_u4 + elas_u3) per review, extract screen order + WSS@95."""
+"""Run ASReview simulate (elas_u4) per review, extract screen order + WSS@95."""
 import csv, json, os, sqlite3, subprocess, tempfile, zipfile
 
 from layout import P  # noqa: E402  (study-relative paths -> case folders)
 ASREVIEW_BIN = os.environ.get("ASREVIEW_BIN", "asreview")  # asreview==3.0.8 (requirements.lock in the study)
-AIS = ["elas_u4", "elas_u3"]
+AIS = ["elas_u4"]
 
 def test_csv(rev, test_ids):
     """Test-pool CSV: sim runs ONLY on test records. STILL LEAKY (ranker learns
     test labels mid-sim) -> optimistic upper bound, NOT test-blind. True test-blind
     needs train on dev+holdout + predict on unseen test (ASReview predict API);
-    out of scope for canary. Jev test numbers (dev tau, no test-label use) stay clean;
+    out of scope for this benchmark. Jev test numbers (dev tau, no test-label use) stay clean;
     bias direction favours ASReview, so a Jev>=ASReview claim is conservative."""
     import csv as _csv
     src = P(f"data/raw/synergy/{rev}.csv")
@@ -62,7 +62,7 @@ def metrics(order):
 def main():
     import csv as _csv
     os.makedirs(P("runs/asreview/"), exist_ok=True)
-    splitpath = P(os.environ.get("X3_SPLIT", "data/processed/split.json"))
+    splitpath = P(os.environ.get("X3_SPLIT", "data/processed/split.union.json"))
     with open(splitpath) as f:
         split = json.load(f)
     revs = list(split["reviews"])

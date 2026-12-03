@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""X7 stage B: fetch Tabula Sapiens Pancreas + Heart from CELLxGENE Census.
+"""Fetch Tabula Sapiens Pancreas + Heart from CELLxGENE Census.
 
-Runs on helix with x7/venv (py3.11 + cellxgene-census). Writes data/raw/<tissue>.h5ad.
-Local mirror: helix_fetch.py -> helix scripts/fetch.py
+Requires Python 3.11+ with cellxgene-census. Writes input/external/raw/<tissue>.h5ad.
 
-  ../venv/bin/python fetch.py [--tissue pancreas] [--force]
+  python3 code/helix_fetch.py [--tissue pancreas] [--force]
 
 Env overrides: X7_CENSUS_VERSION (default "2025-11-08", pinned).
 """
@@ -21,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "input" / "external" / "raw"
 LOGS = ROOT / "logs"
 
-CENSUS_VERSION = os.environ.get("X7_CENSUS_VERSION", "2025-11-08")  # resolved from "stable" on 2026-10-05 (helix log); pinned for reproducibility
+CENSUS_VERSION = os.environ.get("X7_CENSUS_VERSION", "2025-11-08")  # pinned for reproducibility
 TISSUES = ("pancreas", "heart")
 OBS_COLS = [
     "cell_type",

@@ -1,7 +1,6 @@
 #!/bin/bash
-# s36 pancreas: v3.1 re-analysis on the CORRECTED pool (STATUS section 36).
-# R=3 fresh paid builds x {jevonly, +cooc} on the 372-gene pancreas_pool_fixed.json.
-# Same design as s27 (run_v31_pancreas.sh); ONLY the pool + cooc file change.
+# Corrected-pool pancreas Jev builds: R=3 fresh paid builds x {jevonly, +cooc}
+# on the 372-gene input/pool/pancreas_pool_fixed.json.
 set -e
 cd "$(dirname "$0")/.."
 export X7_MODEL=jev-1.13.0 X7_OUTDIR="$PWD/jev/runs"

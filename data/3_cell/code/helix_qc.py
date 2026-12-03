@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""X7 stage C: QC + normalize + Leiden clustering per tissue.
+"""QC + normalize + Leiden clustering per tissue.
 
-Runs on helix with x7/venv (py3.11 + scanpy). Reads data/raw/<tissue>.h5ad,
-writes data/processed/<tissue>.h5ad with lognorm counts in layers["lognorm"] and
-leiden clusters in obs["leiden"]. Local mirror: helix_qc.py -> helix scripts/qc_cluster.py
+Requires Python 3.11+ with scanpy. Reads input/external/raw/<tissue>.h5ad,
+writes input/external/<tissue>.h5ad with lognorm counts in layers["lognorm"] and
+leiden clusters in obs["leiden"].
 
-  ../venv/bin/python qc_cluster.py --tissue pancreas
+  python3 code/helix_qc.py --tissue pancreas
 """
 from __future__ import annotations
 

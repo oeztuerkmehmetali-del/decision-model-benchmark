@@ -1,5 +1,5 @@
 #!/bin/bash
-# v3.1-corrected-pool heart Jev builds (STATUS s36): R=3 fresh repeats x {jevonly, +cooc}
+# Corrected-pool heart Jev builds: R=3 fresh repeats x {jevonly, +cooc}
 # on paid jev-1.13.0 against input/pool/heart_pool_fixed.json (648 genes).
 # usage: run_v36_heart.sh jevonly|cooc
 # (cooc arm needs input/cooc/heart_cooc_fixed.json complete; jev_catalog fails closed)

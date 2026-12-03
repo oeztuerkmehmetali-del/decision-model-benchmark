@@ -5,7 +5,7 @@ from layout import P  # noqa: E402  (study-relative paths -> case folders)
 from synergy_dataset import Dataset  # noqa: E402  (pip: synergy-dataset 2.2, network)
 
 def main():
-    splitpath = P(os.environ.get("X3_SPLIT", "data/processed/split.json"))
+    splitpath = P(os.environ.get("X3_SPLIT", "data/processed/split.union.json"))
     with open(splitpath) as f:
         split = json.load(f)
     only = sys.argv[1:] or None

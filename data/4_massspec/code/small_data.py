@@ -1,5 +1,5 @@
 """Shrink-the-run test: does a zero-shot scorer overtake mokapot when the run is too small for mokapot to learn from?
-Run from anywhere:  python code/small_data.py > compare/small_data_result.txt   (needs mokapot next to sys.executable: conda env x2pilot)
+Run from anywhere:  python3 code/small_data.py > compare/small_data_result.txt   (needs mokapot next to sys.executable)
 Random PSM subsets (targets + decoys; not stratified, truth labels never used for drawing) of the Tier B run. Per subset
 mokapot is re-trained with the paper's command; the zero-shot answers are the stored ones (no model calls).
 Yardstick as in master_eval.py: targets accepted at entrapment FDP <= 1% (here as a share of the subset's targets), plus AUROC.

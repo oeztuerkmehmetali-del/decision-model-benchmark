@@ -25,7 +25,7 @@ def build_state(title, abstract, criteria):
     return state
 
 def main():
-    splitpath = P(os.environ.get("X3_SPLIT", "data/processed/split.json"))
+    splitpath = P(os.environ.get("X3_SPLIT", "data/processed/split.union.json"))
     with open(splitpath) as f:
         split = json.load(f)
     out = {}
@@ -47,7 +47,7 @@ def main():
         nq = len(clauses) + 1
         print(f"{rev}: {len(clauses)} clauses + overall = {nq} nouls/record, {len(items)} records")
     dest = P("data/processed/questions.json")
-    keep = set(split["reviews"])  # staged merges stay within current split; locked-5 never dragged along
+    keep = set(split["reviews"])  # keep only reviews in the current split
     out = {rev: v for rev, v in out.items() if rev in keep}
     if os.path.exists(dest):
         with open(dest) as f:

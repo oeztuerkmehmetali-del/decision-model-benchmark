@@ -1,7 +1,7 @@
-"""Fig 3, Results 'Drug-trial claims' (x8_drugcon): detection F1 of Jev 1.13 and d3-ultra beside the eleven published models.
+"""Fig 3, Results 'Drug-trial claims': detection F1 of Jev 1.13 and d3-ultra beside the eleven published models.
 In:  data/2_drug/{compare/metrics.json, compare/macros.tex, jev/detection__jev.tsv, baseline/paper_reference.csv (Lan et al. 2026, Table 3)} (inputs, answers and producing code: data/2_drug/README.md)
 Out: figs/fig3_drug.{pdf,png}; numbers.json["drug"]
-Stored results only. Run from merge_jev/paper/: python3 fig3_drug.py"""
+Stored results only. Run from repo root: python3 scripts/fig3_drug.py"""
 import json, re
 import pandas as pd
 from style import J, save, dump, JEV, OTHER, REF, WIDTH, plt
@@ -15,7 +15,7 @@ gold = pd.read_csv(X8 / "jev/detection__jev.tsv", sep="\t").gold_label
 LAB = {"jev": "Jev 1.13", "d3u": "d3-ultra"}; COL = {"jev": JEV, "d3u": OTHER}
 F1 = {m: M[f"detection_{m}"]["f1"] for m in LAB}
 
-# headline assertions against the x8 paper macros
+# headline assertions against the generated macros
 for m, t in (("jev", "Jev"), ("d3u", "Dthree")):
     assert f"{F1[m]['est']:.3f}" == mac[f"detF{t}"] and f"{F1[m]['ci'][0]:.3f}--{F1[m]['ci'][1]:.3f}" == mac[f"detFCI{t}"]
 assert len(gold) == 1731 and int((gold == "Contradiction exists").sum()) == 542 == int(mac["dataDetectionPos"])

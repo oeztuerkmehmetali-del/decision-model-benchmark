@@ -1,4 +1,4 @@
-# Case 3: cell types (paper Fig 4, Table 1 cell row; study `studies/x7`)
+# Case 3: cell types (paper Fig 4, Table 1 cell row)
 
 All commands below run from this folder (`paper/data/3_cell/`) unless stated; the figure runs from `paper/scripts/`.
 Folder roles: `input/` (given to the models + evaluation labels), `jev/` (Jev 1.13 raw answers), `d3u/` (d3-ultra raw answers),
@@ -8,7 +8,7 @@ Folder roles: `input/` (given to the models + evaluation labels), `jev/` (Jev 1.
 Does asking a decision model which cell type each CellMarker 2.0 marker gene belongs to add accuracy to the plain CellMarker 2.0 marker list when annotating held-out Tabula Sapiens cells (pancreas 2,440 test cells, heart 7,075 test cells)?
 
 ## 2. Decision-model task (identical for Jev 1.13 and d3-ultra)
-**Unit of a call: one gene, not one cell.** For each gene in the CellMarker pool (pancreas 372 genes, heart 648 genes; `input/pool/<tissue>_pool_fixed.json`: pre-2022 CellMarker 2.0 marker genes of the tissue's cell types) the model returns a probability over the tissue's candidate cell types plus `none of these`. A gene x type matrix P is built from these probabilities; a test cell is scored with its row-normalised expression of the pool genes (the stored matrix is already log1p of counts per 10,000; no further log is taken) times P (`code/eval_v31.py`); the cell is labelled with the highest-scoring type (ties: first in sorted order). No cell expression, label or dataset text is shown to a model. Results before 2026-11-26 applied log1p a second time; they are archived in `studies/x7/side_analyses/superseded_runs/double_log/`.
+**Unit of a call: one gene, not one cell.** For each gene in the CellMarker pool (pancreas 372 genes, heart 648 genes; `input/pool/<tissue>_pool_fixed.json`: pre-2022 CellMarker 2.0 marker genes of the tissue's cell types) the model returns a probability over the tissue's candidate cell types plus `none of these`. A gene x type matrix P is built from these probabilities; a test cell is scored with its row-normalised expression of the pool genes (the stored matrix is already log1p of counts per 10,000; no further log is taken) times P (`code/eval_v31.py`); the cell is labelled with the highest-scoring type (ties: first in sorted order). No cell expression, label or dataset text is shown to a model.
 
 Request (`code/jev_catalog.py`, `code/questions.py`; client `paper/data/shared/jevlib.py`; payload `{"model", "state", "questions"}`, nothing else):
 - `state` template: `{"tissue": <pancreas|heart>, "gene": <symbol>, "relations": [{"gene": <partner>, "cooc_band": "high"|"med"|"low"}, ...]}`. `relations` = up to 5 PubMed co-mention partners of the gene among the pool genes, ranked by cosine of the co-mention counts (`input/cooc/`), banded high >0.3, med >0.1, else low. **Arm `jevonly`: `relations` is empty** (bare gene). **Arm `cooc` (+literature): partners as above.**
@@ -42,10 +42,9 @@ Reproducibility: `offline` = from files here; `API` = needs model API (cached an
 Headline values asserted by `fig4_cell.py` (all in `numbers.json["cell"]`): pancreas plain list 81.8%, Jev alone 75.6%, Jev + literature 83.7%; heart Jev alone 48.1% vs z-score list 19.8% (build 1: +28.1 points, donor-resampled 95% interval 16.7 to 42.1) and vs size-normalised list 26.8% (interval -0.2 to +37.6); d3-ultra alone 79.4% (pancreas) and 41.0% (heart; vs z-score list interval 7.5 to 35.9).
 
 ## 5. Known gaps
-- The raw and processed h5ad files and the pancreas processed h5ad exist only on bwHelix (workspace `fr_mo1039-af3c5/x7`); their sha256 is `unknown`. The shipped npz/split files are therefore not regenerable from here; steps 1-2 and 4-8 do not need them. No pancreas donor ids are stored, so pancreas has only the cell-level Wald interval.
-- The committed `helix_qc.py` (here: working-tree copy with a harmony block) may not be the version that produced the stored `heart.h5ad`; a rebuilt file may differ in bytes.
-- d3-ultra eval and bootstrap commands were not recorded; the commands in step 5/6 are inferred from the stored `catdir`/`ref` fields and reproduce the stored files byte-identically (step 5) or numerically (step 6, see below).
+- The raw and processed `.h5ad` files (>50 MB) are not shipped in the repository (derived from CZ CELLxGENE Census `2025-11-08` via `helix_fetch.py` and `helix_qc.py`); where not recorded, their sha256 is `unknown`. Steps 1-2 and 4-8 use the shipped `.npz` and split files and do not require `.h5ad` files except `heart.h5ad` for donor IDs in step 6. No pancreas donor IDs are stored, so pancreas has only the cell-level Wald interval.
+- A freshly rebuilt `heart.h5ad` via `code/helix_qc.py` may differ in bytes from the stored file.
+- d3-ultra eval and bootstrap commands were not recorded; the commands in step 5/6 are inferred from the stored `catdir`/`ref` fields and reproduce the stored files byte-identically (step 5) or numerically (step 6).
 - `heart_donor_bootstrap_M1n` for d3-ultra is not included (not used by the paper figure).
 - The z-score and size-normalised comparators are defined here (section 3) and in `code/eval_v31.py`; they are not defined in the paper text itself.
-- Study files `jev_catalog.py`, `questions.py`, `helix_qc.py`, `run_v36_heart.sh` carry uncommitted changes in the study working tree; copied as is.
-- `code/helix_*.py`, `split_cl.py`, `extract_full.py` had paths adapted to this layout but were not run.
+- `code/helix_*.py`, `split_cl.py`, `extract_full.py` had paths adapted to this layout but were not re-run offline.

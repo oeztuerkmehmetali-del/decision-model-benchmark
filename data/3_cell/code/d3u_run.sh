@@ -1,6 +1,5 @@
 #!/bin/bash
-# x7 per-cell catalogue arms (v36 corrected pool) on vllm-sr/d3-ultra, the second decision model used in every
-# other merged test (consistency). Same commands as d3/run_d3.sh (which used plain vllm-sr/d3; not reported).
+# Case 3 per-cell catalogue arms (v36 corrected pool) on vllm-sr/d3-ultra.
 # Outputs ONLY under d3u/runs; Jev catalogues in jev/runs are not touched. Resume-safe (cache per build).
 # usage (from the case folder): bash code/d3u_run.sh
 set -eu

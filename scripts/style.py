@@ -5,7 +5,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-J = Path(os.environ.get("MJ_STUDIES", Path(__file__).resolve().parents[1] / "data"))  # study files used by the paper: data/x2, data/x3, ...; collect_data.py sets MJ_STUDIES to the full studies/
+J = Path(os.environ.get("MJ_STUDIES", Path(__file__).resolve().parents[1] / "data"))  # case folders under data/
 OUT = Path(__file__).resolve().parents[1] / "figs"; OUT.mkdir(exist_ok=True)
 plt.rcParams.update({"font.size": 7.5, "font.family": "serif", "axes.titlesize": 8, "axes.titlelocation": "left",
                      "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.6,

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""X7 stage D: frozen stratified split + CL branch narrowing.
+"""Frozen stratified split + Cell Ontology option list per tissue.
 
-Reads data/processed/<tissue>.h5ad (with leiden + wilcoxon), writes
-data/split/<tissue>_split.json (frozen cell ids, seed 0) and
-data/cl_branch/<tissue>_options.json (Jev option list, <=255).
+Reads input/external/<tissue>.h5ad, writes
+input/split_<tissue>/<tissue>_split.json (frozen cell ids, seed 0) and
+input/split_<tissue>/<tissue>_options.json (option list, <=255).
 
-Usage (helix): ../venv/bin/python split_cl.py --tissue pancreas
+Usage: python3 code/split_cl.py --tissue pancreas
 """
 from __future__ import annotations
 import argparse, json

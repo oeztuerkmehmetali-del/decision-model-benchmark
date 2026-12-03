@@ -2,7 +2,7 @@
 [INFO] Written by William E. Fondrie (wfondrie@uw.edu) in the
 [INFO] Department of Genome Sciences at the University of Washington.
 [INFO] Command issued:
-[INFO] <env>/bin/mokapot tierB/sage_fm_ev.pin --dest_dir ../.omp/tmp/fm_ev_rerun --file_root tB_fm_ev --seed 1 --max_workers 4 --keep_decoys
+[INFO] <env>/bin/mokapot tierB/sage_fm_ev.pin --dest_dir <tmp> --file_root tB_fm_ev --seed 1 --max_workers 4 --keep_decoys
 [INFO] 
 [INFO] Starting Analysis
 [INFO] =================

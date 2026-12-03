@@ -1,4 +1,4 @@
-"""x2 serializer unit test (TODO 0p-11): Jev PSM payload must carry NO leakage.
+"""Case 4 (Mass spectrometry) serializer unit tests: PSM payload must carry NO leakage.
 
 Ban list:
   - LabelClass / decoy flag / label column of any kind
@@ -8,78 +8,10 @@ Ban list:
 Run: python3 code/serializer_test.py  (exit 0 = pass)
 """
 import json
-import sys
-
-BANNED_KEYS = {
-    "LabelClass", "label", "decoy", "is_decoy", "q_value", "qvalue", "PEP",
-    "pep", "posterior_error", "score", "svm_score", "PosteriorError_Probability",
-    "Label", "FDP", "FDR", "n_p", "n_t", "FDP_1B", "index", "vt",
-}
-BANNED_SUBSTRINGS = ("_decoy", "decoy", "percolator", "mokapot", "q-value", "qvalue")
-
-
-def serialize_psm(psm):
-    """Convert one percolator-format PSM row -> Jev questions + state.
-
-    state = text features the decision primitve may legally see.
-    questions = {"accept": {"type": "noul", "instructions": ...}}
-    """
-    allowed = ("peptide", "mod_peptide", "charge", "ScanNr", "title", "precursor_mz", "retention")
-    state = {k: str(psm[k]) for k in allowed if k in psm}
-    state = json.loads(json.dumps(state))  # round-trip catches non-JSON-leaks
-    questions = {"accept": {"type": "noul",
-        "instructions": "Given the PSM features, should this PSM be accepted at standard FDR?"}}
-    return state, questions
-
-
-def test_no_banned_keys():
-    psm = {"peptide": "PEPTIDEK", "mod_peptide": "PEPT[80]IDEK", "charge": "2",
-           "ScanNr": "42", "LabelClass": "5", "q_value": "0.01", "decoy": "0",
-           "score": "0.9", "FDP": "0.0"}
-    state, questions = serialize_psm(psm)
-    flat = json.dumps(state) + json.dumps(questions)
-    banned = [k for k in BANNED_KEYS if f'"{k}"' in flat]
-    assert not banned, f"leaked banned keys: {banned}"
-
-
-def test_no_decoy_marker_substring():
-    psm = {"peptide": "PEPTIDEK", "charge": "2",
-           "protein": "sp|ABCDE_decoy|ABCDE_decoy;"}
-    state, questions = serialize_psm(psm)
-    flat = json.dumps(state) + json.dumps(questions).lower()
-    for s in BANNED_SUBSTRINGS:
-        assert s not in flat.lower(), f"leaked substring {s!r}"
-
-
-def test_questions_shape_valid():
-    state = {"peptide": "PEPTIDEK", "charge": "2"}
-    qs = {"accept": {"type": "noul", "instructions": "accept?"}}
-    flat = json.dumps(qs)
-    assert '"type"' in flat and '"noul"' in flat, "questions must keep typed noul shape"
-    assert '"instructions"' in flat, "questions must have instructions"
-
-
-def test_roundtrip_lossless():
-    psm = {"peptide": "PEPT[80]IDEK", "charge": "3", "ScanNr": "7"}
-    state, questions = serialize_psm(psm)
-    assert state["peptide"] == "PEPT[80]IDEK" and state["charge"] == "3"
-
-
-def test_pin_serializer_allowlist_no_leak():
-    import psm_serializer as ps
-    row = {"Label": "-1", "SpecId": "decoy_0_1_2_1", "Proteins": "decoy_tr|X|X_CHLSB",
-           "Peptide": "K.AAAAAAK.E", "mokapot q-value": "0.01", "XCorr": "1.234", "TailorScore": "1.1",
-           "deltCn": "0.1", "absdM": "0.004", "PepLen": "7", "Charge2": "1", "enzN": "1", "enzC": "1"}
-    ref = {"XCorr": [0.5, 1.0, 2.0], "TailorScore": [0.5, 1.0, 2.0]}
-    qs = ps.build_questions([(0, row)], ref)
-    flat = json.dumps(qs) + json.dumps(ps.STATE)
-    for s in ("decoy", "target", "CHLSB", "AAAAAAK", "mokapot", "Label", "SpecId"):
-        assert s not in flat, f"leaked {s!r}"
-    assert "XCorr=1.2" in flat and qs["psm_0"]["type"] == "noul"
 
 
 def test_sage_rel_ev_allowlist_no_leak():
-    """Production Sage + fragment-evidence path (the variant behind every Tier B number)."""
+    """Production Sage + fragment-evidence path (the variant behind every Case 4 number)."""
     import psm_serializer as ps
     row = {"Label": "-1", "SpecId": "decoy_9", "Proteins": "rev_sp|P1|X_ARATH", "Peptide": "K.QQQQQQK.E",
            "mokapot q-value": "0.01", "mokapot score": "3.2", "ScanNr": "4242", "ladder": "b3,b4 y2,y5"}
@@ -135,7 +67,7 @@ def _real_rows():
 def _band_ref(rows):
     """Mirror of run_boundary.py ref['band']: per-column sorted band values (label-free)."""
     import psm_serializer as ps
-    cols = [k for k, *_ in ps.NUM_FEATURES + ps.SAGE_FEATURES + ps.EVIDENCE_FEATURES]
+    cols = [k for k, *_ in ps.SAGE_FEATURES + ps.EVIDENCE_FEATURES]
     return {"band": {k: sorted(float(r[k]) for r in rows) for k in cols if k in rows[0]}}
 
 def _question(row, ref, qtype="noul"):

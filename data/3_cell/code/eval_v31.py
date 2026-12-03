@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v3.1 independent evaluator (STATUS section 23). Does NOT import jev_score.
+"""v3.1 independent evaluator. Does NOT import jev_score.
 
 Same cells/genes for every method:
   M0 majority | M1 CellMarker-uniform (no Jev) | M2 z-score marker counting

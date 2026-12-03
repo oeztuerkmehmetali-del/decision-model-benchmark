@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# d3-ultra arm under the x3 protocol: dev fan-out -> per-review tau frozen on dev (checksummed) -> test fan-out.
+# d3-ultra arm under the Case 1 screening protocol: dev fan-out -> per-review tau frozen on dev (checksummed) -> test fan-out.
 # Same prompts (questions), split (input/split.union.json), recall>=0.95 rule as Jev 1.13.
 # Note: 1,792 test records were queried (cached, never scored) by an earlier test-first attempt on 2026-11-24.
 # Needs VLLM_SR_API_KEY (fresh calls) or the cache d3u/d3u_cache.jsonl (all hits, no key needed).
@@ -12,7 +12,7 @@ export X3_MODEL=vllm-sr/d3-ultra TYPESAFE_BASE_URL=https://decision.vllm-sr.ai J
 fan() {  # retry on 429 / transient errors; cache makes reruns resume
   for t in $(seq 1 60); do
     python3 fanout.py "$1" && return 0
-    echo "[$(date -Is)] fanout $1 failed (try $t); backoff 90s"; sleep 90  # omp-allow:H6 429 backoff inside detached job
+    echo "[$(date -Is)] fanout $1 failed (try $t); backoff 90s"; sleep 90
   done; return 1
 }
 fan dev || exit 1

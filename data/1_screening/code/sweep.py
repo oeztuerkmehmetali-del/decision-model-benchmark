@@ -29,8 +29,7 @@ def coverage_at_loss(items, max_loss=0.05):
     return best
 
 def sweep(dev):
-    """Spec rule (locked protocol): max dev specificity s.t. dev recall >= 0.95, fine grid 0.01.
-    Verified 2026-10-05 vs locked-5: reproduces DEV_TAU within 0.01 (float-grid direction only)."""
+    """Max dev specificity s.t. dev recall >= 0.95 on the 0.01 grid."""
     y = [l for _, l in dev]
     n1 = sum(y); n0 = len(y) - n1
     best = None
@@ -56,8 +55,8 @@ def main():
     import sys
     t0 = time.time()
     devname = os.environ.get("X3_DEV", "runs/jev/jev_dev.json")
-    splitname = os.environ.get("X3_SPLIT", "data/split.json")
-    tauname = os.environ.get("X3_TAU", "runs/jev/dev_tau.json")
+    splitname = os.environ.get("X3_SPLIT", "data/processed/split.union.json")
+    tauname = os.environ.get("X3_TAU", "runs/jev/dev_tau.union.json")
     only = sys.argv[1:] or None
     jev = json.load(open(P(devname)))
     split = json.load(open(P(splitname)))

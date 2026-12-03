@@ -1,5 +1,5 @@
 """Fig 1, Introduction: the benchmark map, four tasks on one text-to-numbers axis. No inputs (values restate the source studies; sizes asserted in fig2-fig5).
-Out: figs/fig1_gradient.{pdf,png}. Run from merge_jev/paper/: python3 scripts/fig1_gradient.py"""
+Out: figs/fig1_gradient.{pdf,png}. Run from repo root: python3 scripts/fig1_gradient.py"""
 from matplotlib.patches import FancyBboxPatch
 from style import save, plt, JEV, POSTHOC, REF, WIDTH
 
