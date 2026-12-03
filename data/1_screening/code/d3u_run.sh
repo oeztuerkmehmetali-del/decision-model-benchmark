@@ -2,9 +2,8 @@
 # d3-ultra arm under the x3 protocol: dev fan-out -> per-review tau frozen on dev (checksummed) -> test fan-out.
 # Same prompts (questions), split (input/split.union.json), recall>=0.95 rule as Jev 1.13.
 # Note: 1,792 test records were queried (cached, never scored) by an earlier test-first attempt on 2026-11-24.
-# The cache also holds 1,434 keys matching no current record (origin unknown; never read by scoring).
 # Needs VLLM_SR_API_KEY (fresh calls) or the cache d3u/d3u_cache.jsonl (all hits, no key needed).
-# Run from paper/data/1_screening/code: bash d3u_run.sh > d3u_run.log 2>&1   (then: python3 d3u_arm.py)
+# Run from data/1_screening/code: bash d3u_run.sh > d3u_run.log 2>&1   (then: python3 evaluate.py)
 # Study-relative paths below (runs/d3u/..) are mapped to d3u/.. by layout.py.
 set -u
 cd "$(dirname "$0")"  # code/

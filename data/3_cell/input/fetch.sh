@@ -12,7 +12,8 @@ chk() {  # path sha256
 rc=0
 mkdir -p external/raw
 if [ ! -e external/heart.h5ad ] && [ -n "${X7_HEART_H5AD:-}" ]; then cp "$X7_HEART_H5AD" external/heart.h5ad; fi
-tail -n +2 EXTERNAL.tsv | while IFS=$'\t' read -r path src sha bytes how; do
+while IFS=$'\t' read -r path src sha bytes how; do
   rel=${path#input/}
   if [ -e "$rel" ]; then chk "$rel" "$sha" || rc=1; else echo "MISSING $rel -> $how"; fi
-done
+done < <(tail -n +2 EXTERNAL.tsv)
+exit "$rc"

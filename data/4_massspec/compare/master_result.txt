@@ -8,9 +8,6 @@ d3-ultra zero-shot (same requests as Jev)            0.819 [0.813,0.825]   12157
 trained reader on Jev's inputs (mokapot, 24 feat.)   0.911 [0.908,0.914]   27071 [26724,27334]  +0.1% [-0.5%,+0.5%]
 mokapot (standard, 30 feat.)                         0.910 [0.907,0.913]   27047 [26733,27302]  +0.0% [+0.0%,+0.0%]
 mokapot + Jev 1.13 as extra feature                  0.910 [0.907,0.913]   27047 [26798,27289]  +0.0% [-0.2%,+0.5%]
-mokapot, hard cases re-ranked: equal vote with d3    0.910 [0.907,0.913]   26937 [26696,27193]  -0.4% [-0.8%,+0.1%]
-mokapot, hard cases re-ranked: d3 decides            0.909 [0.906,0.912]   26756 [26572,26989]  -1.1% [-1.5%,-0.3%]
 mokapot + d3 as extra feature                        0.910 [0.907,0.913]   27021 [26702,27291]  -0.1% [-0.4%,+0.2%]
 
 mapping self-check: rank correlation of d3 with the engine score = 0.75
-hard cases only (2799 band targets, 543 known wrong): AUROC mokapot 0.653; d3-ultra 0.526 (vs mokapot -0.127 [-0.161,-0.096]); equal vote 0.616 (vs mokapot -0.038 [-0.055,-0.022]); Jev whole-run answers 0.557 (vs mokapot -0.096 [-0.125,-0.067])

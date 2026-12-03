@@ -66,30 +66,30 @@
    },
    "n_classes_zero": 22,
    "vs_M1": {
-    "delta_acc": -0.4368852459016393,
-    "b_M1_only": 1096,
-    "c_method_only": 30,
-    "mcnemar_p_unadjusted": 2.0254160348572617e-280,
-    "mcnemar_log10_p_unadjusted": -279.6934857561111
+    "delta_acc": -0.42172131147540987,
+    "b_M1_only": 1029,
+    "c_method_only": 0,
+    "mcnemar_p_unadjusted": 3.4766779039175e-310,
+    "mcnemar_log10_p_unadjusted": -309.4588355425727
    },
    "vs_M1n_posthoc": {
-    "delta_acc": -0.2491803278688524,
-    "b_M1n_only": 608,
+    "delta_acc": -0.2639344262295082,
+    "b_M1n_only": 644,
     "c_method_only": 0,
-    "mcnemar_p_unadjusted": 1.8827498946116282e-183,
-    "mcnemar_log10_p_unadjusted": -182.7252073680366
+    "mcnemar_p_unadjusted": 2.739761686260504e-194,
+    "mcnemar_log10_p_unadjusted": -193.56228721193992
    }
   },
   "M1_cellmarker_uniform": {
-   "acc": 0.8331967213114754,
+   "acc": 0.8180327868852459,
    "wilson": [
-    0.8178829543115116,
-    0.8474629502675741
+    0.8022278564871672,
+    0.8328378531725753
    ],
-   "macro_acc": 0.42552264754098545,
+   "macro_acc": 0.39485545987648935,
    "selective": {
-    "cov75": 0.9371584699453552,
-    "cov50": 0.9860655737704918
+    "cov75": 0.9120218579234972,
+    "cov50": 0.95
    },
    "per_class_recall": {
     "B cell": 1.0,
@@ -97,44 +97,44 @@
     "CD8-positive, alpha-beta T cell": 0.0,
     "T cell": 0.0,
     "classical monocyte": 0.0,
-    "endothelial cell": 0.975609756097561,
-    "fibroblast": 0.25806451612903225,
+    "endothelial cell": 0.9645232815964523,
+    "fibroblast": 0.1935483870967742,
     "intermediate monocyte": 0.0,
-    "macrophage": 0.9256756756756757,
+    "macrophage": 0.9358108108108109,
     "mast cell": 0.0,
     "mature NK T cell": 0.0,
     "monocyte": 0.0,
     "natural killer cell": 1.0,
     "neutrophil": 1.0,
     "non-classical monocyte": 0.0,
-    "pancreatic A cell": 1.0,
+    "pancreatic A cell": 0.625,
     "pancreatic D cell": 0.5,
     "pancreatic PP cell": 0.0,
-    "pancreatic acinar cell": 0.9689762150982419,
-    "pancreatic ductal cell": 0.9327485380116959,
-    "pancreatic stellate cell": 0.12790697674418605,
-    "plasma cell": 0.3333333333333333,
-    "type B pancreatic cell": 0.7647058823529411
+    "pancreatic acinar cell": 1.0,
+    "pancreatic ductal cell": 0.7631578947368421,
+    "pancreatic stellate cell": 0.19767441860465115,
+    "plasma cell": 0.6666666666666666,
+    "type B pancreatic cell": 0.23529411764705882
    },
    "n_classes_zero": 10,
    "vs_M1n_posthoc": {
-    "delta_acc": 0.18770491803278688,
-    "b_M1n_only": 68,
-    "c_method_only": 526,
-    "mcnemar_p_unadjusted": 1.0954945684050764e-88,
-    "mcnemar_log10_p_unadjusted": -87.96038977138265
+    "delta_acc": 0.15778688524590168,
+    "b_M1n_only": 36,
+    "c_method_only": 421,
+    "mcnemar_p_unadjusted": 2.1905296088375903e-84,
+    "mcnemar_log10_p_unadjusted": -83.65945087219689
    }
   },
   "M1n_size_normalized_posthoc": {
-   "acc": 0.6454918032786885,
+   "acc": 0.6602459016393443,
    "wilson": [
-    0.6262956176927521,
-    0.6642305768036505
+    0.641214079110904,
+    0.6787739266583734
    ],
-   "macro_acc": 0.28865827460022386,
+   "macro_acc": 0.3144633196805816,
    "selective": {
-    "cov75": 0.7448087431693989,
-    "cov50": 0.8467213114754099
+    "cov75": 0.7704918032786885,
+    "cov50": 0.8557377049180328
    },
    "per_class_recall": {
     "B cell": 0.36363636363636365,
@@ -142,32 +142,32 @@
     "CD8-positive, alpha-beta T cell": 0.0,
     "T cell": 0.0,
     "classical monocyte": 0.0,
-    "endothelial cell": 0.7738359201773836,
-    "fibroblast": 0.16129032258064516,
+    "endothelial cell": 0.7937915742793792,
+    "fibroblast": 0.1935483870967742,
     "intermediate monocyte": 0.0,
-    "macrophage": 0.02027027027027027,
+    "macrophage": 0.05067567567567568,
     "mast cell": 1.0,
     "mature NK T cell": 0.0,
     "monocyte": 0.0,
     "natural killer cell": 0.0,
     "neutrophil": 0.0,
     "non-classical monocyte": 0.0,
-    "pancreatic A cell": 0.75,
+    "pancreatic A cell": 0.875,
     "pancreatic D cell": 0.5,
     "pancreatic PP cell": 1.0,
     "pancreatic acinar cell": 1.0,
-    "pancreatic ductal cell": 0.5584795321637427,
-    "pancreatic stellate cell": 0.5116279069767442,
-    "plasma cell": 0.0,
+    "pancreatic ductal cell": 0.5994152046783626,
+    "pancreatic stellate cell": 0.5232558139534884,
+    "plasma cell": 0.3333333333333333,
     "type B pancreatic cell": 0.0
    },
-   "n_classes_zero": 12,
+   "n_classes_zero": 11,
    "vs_M1": {
-    "delta_acc": -0.18770491803278688,
-    "b_M1_only": 526,
-    "c_method_only": 68,
-    "mcnemar_p_unadjusted": 1.0954945684050764e-88,
-    "mcnemar_log10_p_unadjusted": -87.96038977138265
+    "delta_acc": -0.15778688524590168,
+    "b_M1_only": 421,
+    "c_method_only": 36,
+    "mcnemar_p_unadjusted": 2.1905296088375903e-84,
+    "mcnemar_log10_p_unadjusted": -83.65945087219689
    }
   },
   "M2_zscore_cellmarker": {
@@ -208,18 +208,18 @@
    },
    "n_classes_zero": 7,
    "vs_M1": {
-    "delta_acc": -0.06434426229508194,
-    "b_M1_only": 260,
-    "c_method_only": 103,
-    "mcnemar_p_unadjusted": 8.711422286140651e-17,
-    "mcnemar_log10_p_unadjusted": -16.059910933328098
+    "delta_acc": -0.049180327868852514,
+    "b_M1_only": 291,
+    "c_method_only": 171,
+    "mcnemar_p_unadjusted": 2.5956985058144164e-08,
+    "mcnemar_log10_p_unadjusted": -7.585745752882872
    },
    "vs_M1n_posthoc": {
-    "delta_acc": 0.12336065573770494,
-    "b_M1n_only": 272,
-    "c_method_only": 573,
-    "mcnemar_p_unadjusted": 1.7543997208060925e-25,
-    "mcnemar_log10_p_unadjusted": -24.755871450443834
+    "delta_acc": 0.10860655737704916,
+    "b_M1n_only": 274,
+    "c_method_only": 539,
+    "mcnemar_p_unadjusted": 9.406808961092871e-21,
+    "mcnemar_log10_p_unadjusted": -20.026557675788553
    }
   }
  }

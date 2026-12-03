@@ -45,8 +45,7 @@ Headline values asserted by `fig4_cell.py` (all in `numbers.json["cell"]`): panc
 - The raw and processed h5ad files and the pancreas processed h5ad exist only on bwHelix (workspace `fr_mo1039-af3c5/x7`); their sha256 is `unknown`. The shipped npz/split files are therefore not regenerable from here; steps 1-2 and 4-8 do not need them. No pancreas donor ids are stored, so pancreas has only the cell-level Wald interval.
 - The committed `helix_qc.py` (here: working-tree copy with a harmony block) may not be the version that produced the stored `heart.h5ad`; a rebuilt file may differ in bytes.
 - d3-ultra eval and bootstrap commands were not recorded; the commands in step 5/6 are inferred from the stored `catdir`/`ref` fields and reproduce the stored files byte-identically (step 5) or numerically (step 6, see below).
-- Not copied (side analyses, not read by the figure): the thinning-the-database series (pools `_p50/_p25/_p10/...`, `armD` evals; Fig 4 thinning numbers come from elsewhere), tier-1 gap-type arm, resolution/sensitivity runs, all superseded and pre-fix runs. `jev_cooc.py` and `pool_build.py` network/xlsx steps are not paid.
-- `heart_donor_bootstrap_M1n` for d3-ultra is not copied (not read by the figure).
+- `heart_donor_bootstrap_M1n` for d3-ultra is not included (not used by the paper figure).
 - The z-score and size-normalised comparators are defined here (section 3) and in `code/eval_v31.py`; they are not defined in the paper text itself.
 - Study files `jev_catalog.py`, `questions.py`, `helix_qc.py`, `run_v36_heart.sh` carry uncommitted changes in the study working tree; copied as is.
 - `code/helix_*.py`, `split_cl.py`, `extract_full.py` had paths adapted to this layout but were not run.

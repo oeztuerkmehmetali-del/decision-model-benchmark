@@ -103,7 +103,7 @@ stored results and writes every quoted value to `figs/numbers.json`.
 ## Third-party data
 
 - Case 1: SYNERGY dataset (`synergy-dataset==2.2`, CC0 1.0).
-- Case 2: DrugCon-Bench annotations (CC BY 4.0); abstract text is from the PMC Open Access subset under each article's licence (`data/2_drug/input/upstream/README.md`).
+- Case 2: DrugCon-Bench detection set (`data/2_drug/input/LICENSE`, `data/2_drug/input/CITATION.cff`).
 - Case 3: Tabula Sapiens cells and CellMarker 2.0 markers, cited in the paper.
 - Case 4: UniProt Swiss-Prot protein sequences (CC BY 4.0); spectra from PRIDE dataset PXD001468.
 

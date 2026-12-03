@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+build/
+cover_letter.tex
+cover_letter.pdf
+submission/
+# Large raw files (>100 MB, kept local / hosted separately from GitHub git tree)
+data/3_cell/input/external/heart.h5ad
+data/4_massspec/input/b1931.mzXML
+data/4_massspec/input/b1931.ms2.mzML
